@@ -1,0 +1,40 @@
+﻿@model QuickStart.WebUI.Dtos.Services.CreateServicesDto
+
+@{
+    Layout = null;
+}
+
+<link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 shadow-sm p-4 border rounded bg-light">
+            <h3 class="mb-4 text-center">Yeni Hizmet Ekle</h3>
+
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Hizmet İsmi</label>
+                    <input type="text" asp-for="title" class="form-control" placeholder="Örn: Web Geliştirme" />
+                    <span asp-validation-for="title" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Hizmet Açıklaması</label>
+                    <textarea asp-for="description" class="form-control" rows="3" placeholder="Hizmet detaylarını yazınız..."></textarea>
+                    <span asp-validation-for="description" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">İkon URL</label>
+                    <input type="text" asp-for="iconUrl" class="form-control" placeholder="Örn: fa-code veya resim linki" />
+                    <span asp-validation-for="iconUrl" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-success">Hizmeti Kaydet</button>
+                    <a href="/Services/Index" class="btn btn-outline-secondary">İptal / Listeye Dön</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,34 @@
+﻿@model QuickStart.WebUI.Dtos.Services.UpdateServiceDto
+
+@{
+    Layout = null;
+}
+
+<link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<div class="container mt-5">
+    <form method="post">
+
+        <input type="hidden" asp-for="serviceId" />
+
+        <div class="mb-3">
+            <label class="form-label">Hizmet İsmi</label>
+            <input type="text" asp-for="title" class="form-control" />
+            <span asp-validation-for="title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Hizmet Açıklaması</label>
+            <input type="text" asp-for="description" class="form-control" />
+            <span asp-validation-for="description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">İkon</label>
+            <input type="text" asp-for="iconUrl" class="form-control" />
+            <span asp-validation-for="iconUrl" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Hizmeti Güncelle</button>
+    </form>
+</div>
